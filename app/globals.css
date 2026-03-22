@@ -1,0 +1,798 @@
+/* ═══════════════════════════════════════════════════════
+   Visual Diary — Global Styles
+   トーン: 静かな作品集 / くすみパステル / 余白多め
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Design tokens ──────────────────────────────────── */
+:root {
+  --bg: #f9f7f4;
+  --surface: #ffffff;
+  --surface-warm: #fdf9f3;
+  --line: #ece7df;
+  --line-subtle: #f2ede8;
+  --text: #2a2520;
+  --text-secondary: #5a524a;
+  --muted: #9a9088;
+  --faint: #c4bbb2;
+  --shadow-xs: 0 1px 4px rgba(50, 35, 20, 0.05);
+  --shadow: 0 2px 16px rgba(50, 35, 20, 0.07);
+  --shadow-md: 0 4px 24px rgba(50, 35, 20, 0.09);
+  --shadow-hover: 0 8px 32px rgba(50, 35, 20, 0.12);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --radius-xs: 8px;
+}
+
+/* ── Reset ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  padding: 0;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN',
+               'Hiragino Sans', 'Yu Gothic', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { font: inherit; cursor: pointer; border: none; background: none; }
+
+/* ── Shell ──────────────────────────────────────────── */
+.shell {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 32px 20px 108px;
+}
+
+/* ── Topbar ─────────────────────────────────────────── */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 36px;
+}
+
+.logo {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.primaryButton {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 9px 22px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  box-shadow: var(--shadow-xs);
+  transition: box-shadow 0.2s, transform 0.15s;
+}
+.primaryButton:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+.primaryButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Page header ─────────────────────────────────────── */
+.pageHeader { margin-bottom: 28px; }
+
+.pageHeader h1 {
+  margin: 0 0 5px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.pageHeader p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+
+/* ── Empty state ─────────────────────────────────────── */
+.emptyState {
+  padding: 60px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+}
+
+/* ══════════════════════════════════════════════════════
+   GALLERY CARD
+   ══════════════════════════════════════════════════════ */
+
+.grid { display: grid; gap: 12px; }
+
+/* ── Card shell ─────────────────────────────────────── */
+.card {
+  display: grid;
+  grid-template-columns: 164px 1fr;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.25s, transform 0.2s;
+  text-decoration: none;
+  color: inherit;
+}
+.card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* ── Card image area ────────────────────────────────── */
+/*  → inline style sets background-color (mood color gradient)
+    → ::after adds a soft white highlight for depth feeling         */
+.cardImageWrap {
+  position: relative;
+  min-height: 154px;
+  height: 100%;
+  overflow: hidden;
+}
+.cardImageWrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0) 55%
+  );
+  pointer-events: none;
+}
+
+.cardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  position: relative;
+  z-index: 1; /* image covers the gradient */
+}
+
+/* ── Card body ──────────────────────────────────────── */
+.cardBody {
+  padding: 16px 18px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.timeTag {
+  font-size: 10.5px;
+  color: var(--faint);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.colorDot {
+  display: inline-flex;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  flex-shrink: 0;
+}
+.colorDot.large {
+  width: 18px;
+  height: 18px;
+}
+
+.cardBody h3 {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cardExcerpt {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Wants-to-do tag ─────────────────────────────────── */
+.subtleBox {
+  margin-top: 2px;
+  background: var(--surface-warm);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-xs);
+  padding: 7px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.subtleBox strong {
+  font-size: 9.5px;
+  color: var(--faint);
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.subtleBox span,
+.subtleBox p {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ══════════════════════════════════════════════════════
+   FORMS (新規作成 / 編集)
+   ══════════════════════════════════════════════════════ */
+
+.form {
+  display: grid;
+  gap: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 26px 24px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.form label {
+  display: grid;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.fieldLabel {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 10px;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  padding: 13px 15px;
+  font: inherit;
+  font-size: 15px;
+  color: var(--text);
+  transition: border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+  -webkit-appearance: none;
+}
+input:focus,
+textarea:focus {
+  border-color: #b0a89f;
+  box-shadow: 0 0 0 3px rgba(160, 145, 130, 0.12);
+}
+textarea { resize: vertical; }
+
+/* ── Color palette ──────────────────────────────────── */
+.palette {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 2px 0;
+}
+.swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 2.5px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  outline: none;
+}
+.swatch:hover {
+  transform: scale(1.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+.swatch.selected {
+  border-color: var(--text);
+  transform: scale(1.1);
+}
+
+/* ══════════════════════════════════════════════════════
+   DETAIL PAGE
+   ══════════════════════════════════════════════════════ */
+
+.detailCard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.detailHero {
+  min-height: 280px;
+  position: relative;
+}
+.detailHero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0) 50%
+  );
+  pointer-events: none;
+}
+
+.detailImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.detailPhotoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 2px;
+}
+.detailSubImage {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.detailContent {
+  padding: 26px 24px;
+  padding-bottom: 120px;
+}
+
+.detailContent h1 {
+  margin: 14px 0 20px;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.bodyText {
+  white-space: pre-wrap;
+  line-height: 1.95;
+  color: var(--text-secondary);
+  font-size: 15px;
+  margin: 0;
+}
+
+.block p {
+  margin: 0;
+  white-space: pre-wrap;
+  line-height: 1.8;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.detailTimestamps {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.detailTimestamps span {
+  font-size: 11.5px;
+  color: var(--faint);
+  letter-spacing: 0.03em;
+}
+
+/* ── Action buttons (edit / delete) ─────────────────── */
+.detailActions {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  position: relative;
+  z-index: 200;
+}
+
+.editButton {
+  flex: 1;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  text-align: center;
+  transition: background 0.15s, box-shadow 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.01em;
+}
+.editButton:hover { background: var(--bg); box-shadow: var(--shadow-xs); }
+
+.dangerButton {
+  flex: 1;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #f0cece;
+  background: #fef9f9;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #b86060;
+  transition: background 0.15s;
+}
+.dangerButton:hover:not(:disabled) { background: #fdefef; }
+.dangerButton:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ── Delete confirm inline ───────────────────────────── */
+.deleteConfirmBox {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  position: relative;
+  z-index: 200;
+}
+.deleteConfirmText {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  color: var(--muted);
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+.deleteConfirmButtons { display: flex; gap: 10px; }
+
+.cancelButton {
+  flex: 1;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.15s;
+  letter-spacing: 0.01em;
+}
+.cancelButton:hover:not(:disabled) { background: var(--bg); }
+.cancelButton:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ══════════════════════════════════════════════════════
+   CALENDAR
+   ══════════════════════════════════════════════════════ */
+
+.calendarList { display: grid; gap: 9px; }
+
+.calendarRow {
+  display: grid;
+  grid-template-columns: 152px 16px 1fr;
+  gap: 12px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 14px 18px;
+  border-radius: 16px;
+  font-size: 13px;
+  color: var(--muted);
+  transition: box-shadow 0.2s, transform 0.15s;
+  text-decoration: none;
+}
+.calendarRow:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+.calendarRow span:last-child {
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ══════════════════════════════════════════════════════
+   BOOKS — ブックカバー 2列グリッド
+   ══════════════════════════════════════════════════════ */
+
+.bookGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+/* ── Book cover card ────────────────────────────────── */
+.bookCover {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  /* 二重影: 「紙の本が置かれている」ような自然な立体感 */
+  box-shadow:
+    0 2px 6px rgba(50, 35, 20, 0.06),
+    0 8px 28px rgba(50, 35, 20, 0.10);
+  transition: box-shadow 0.3s, transform 0.25s;
+  display: flex;
+  flex-direction: column;
+}
+.bookCover:hover {
+  box-shadow:
+    0 4px 10px rgba(50, 35, 20, 0.08),
+    0 16px 48px rgba(50, 35, 20, 0.14);
+  transform: translateY(-3px);
+}
+
+/* ── Cover top: 表紙アート ──────────────────────────── */
+/*    inline style: background-color (支配色)             */
+/*    ::before:     底辺の深み（紙の厚み感）              */
+/*    ::after:      天面の光沢（本の表紙のコーティング感）  */
+.bookCoverTop {
+  height: 172px;          /* 書名を置く余裕を持たせる */
+  padding: 13px 13px 0;  /* 底はカラー帯が占める */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;  /* バッジを右寄せ */
+  position: relative;
+  overflow: hidden;
+}
+
+/* 底辺から立ち上がる影 → 紙の厚み・重量感 */
+.bookCoverTop::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(
+    to top,
+    rgba(30, 20, 10, 0.12) 0%,
+    transparent 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* 左上からの光沢 → 表紙コーティング感 */
+.bookCoverTop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    128deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.10) 38%,
+    rgba(255, 255, 255, 0.02) 60%,
+    rgba(0, 0, 0, 0.04) 100%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ── 件数バッジ（右上・ピル型） ─────────────────────── */
+.bookCountBadge {
+  position: relative;
+  z-index: 2;
+  padding: 3px 9px;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(42, 37, 32, 0.60);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ── 月タイトル（表紙の書名）────────────────────────── */
+/*    実際の本のように、タイトルが表紙に入る             */
+.bookCoverTitle {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-self: flex-start;  /* 左寄せ（書名は左） */
+  padding-bottom: 14px;    /* カラー帯の上に余白 */
+  line-height: 1;
+}
+
+.bookCoverYear {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  color: rgba(42, 37, 32, 0.36);  /* 完全に補助情報へ */
+  display: block;
+  margin-bottom: 0;
+}
+
+.bookCoverMonth {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: rgba(42, 37, 32, 0.82);
+  display: block;
+  line-height: 1;
+  margin-top: 10px;  /* 年との間に余白 → 月が表紙の主役として沈む */
+}
+
+/* ── カラー帯（表紙底辺） ────────────────────────────── */
+/*    月のパレットを細い帯で表示 = しおり・背表紙の色感   */
+.bookColorStrip {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  display: flex;
+  z-index: 2;
+  opacity: 0.70;
+}
+.bookColorStrip span {
+  display: block;
+  flex: 1;
+}
+
+/* ── 目次エリア（カバー下部）──────────────────────────── */
+/*    実際の本の「裏表紙」や「内側」のイメージ            */
+.bookCoverBottom {
+  flex: 1;
+  background: var(--surface);
+  border-top: 1px solid rgba(0, 0, 0, 0.05);  /* 表紙→内側の構造を明確に */
+  padding: 12px 14px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;  /* エントリ一覧は下寄せ */
+}
+
+/* ── エントリ一覧 ─────────────────────────────────────── */
+.bookTitles {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.bookTitleLink {
+  font-size: 11px;
+  color: var(--text-secondary);
+  padding: 5px 0;
+  border-bottom: 1px solid var(--line-subtle);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.15s;
+  display: block;
+  letter-spacing: 0.01em;
+}
+.bookTitleLink:last-of-type { border-bottom: none; }
+.bookTitleLink:hover { color: var(--text); }
+
+.bookMore {
+  font-size: 10.5px;
+  color: var(--faint);
+  padding-top: 6px;
+  display: block;
+  letter-spacing: 0.03em;
+}
+
+/* ══════════════════════════════════════════════════════
+   BOTTOM NAV TABS
+   ══════════════════════════════════════════════════════ */
+
+.navTabs {
+  position: fixed;
+  z-index: 50;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 2px;
+  padding: 5px;
+  background: rgba(253, 251, 248, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 4px 28px rgba(50, 35, 20, 0.12);
+  white-space: nowrap;
+}
+
+.navTabs a {
+  padding: 9px 22px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+  transition: color 0.15s, background 0.15s;
+}
+.navTabs a.active {
+  background: var(--bg);
+  color: var(--text);
+}
+.navTabs a:hover:not(.active) { color: var(--text); }
+
+/* ══════════════════════════════════════════════════════
+   RESPONSIVE — Mobile first (≤600px)
+   ══════════════════════════════════════════════════════ */
+@media (max-width: 600px) {
+  .shell { padding: 24px 16px 108px; }
+
+  /* Gallery: vertical card (image on top) */
+  .card { grid-template-columns: 1fr; }
+  .cardImageWrap { height: 210px; min-height: 210px; }
+  .cardBody { padding: 14px 15px 16px; }
+
+  /* Calendar */
+  .calendarRow {
+    grid-template-columns: 112px 14px 1fr;
+    font-size: 12px;
+    padding: 12px 14px;
+  }
+
+  /* Books: 2列維持、サイズだけ締める */
+  .bookGrid { gap: 10px; }
+  .bookCoverTop { height: 148px; padding: 11px 11px 0; }
+  .bookCoverMonth { font-size: 30px; }
+  .bookCoverYear { font-size: 9.5px; }
+  .bookCoverTitle { padding-bottom: 12px; }
+  .bookCoverBottom { padding: 10px 12px 13px; }
+  .bookTitleLink { font-size: 10.5px; padding: 4.5px 0; }
+  .bookCountBadge { font-size: 9.5px; padding: 2px 8px; }
+
+  /* Detail */
+  .detailContent { padding: 18px 18px 120px; }
+  .detailContent h1 { font-size: 23px; }
+  .detailHero { min-height: 240px; }
+}
