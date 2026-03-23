@@ -1,34 +1,13 @@
-# ---- Node.js ----
 node_modules/
-npm-debug.log*
-yarn-error.log*
-
-# ---- フレームワーク成果物 ----
-.next/
-out/
-dist/
-build/
-
-# ---- 環境変数（絶対にコミットしない） ----
 .env
 .env.local
-.env.*.local
-
-# ---- Claude Code ----
-.claude/
-
-# ---- OS生成ファイル ----
 .DS_Store
 Thumbs.db
-desktop.ini
-
-# ---- エディタ ----
 .vscode/
 .idea/
-*.swp
-*.swo
-
-# ---- データファイル ----
-*.json
-!package.json
-!package-lock.json
+*.log
+.next/
+dist/
+build/
+coverage/
+.claude/
